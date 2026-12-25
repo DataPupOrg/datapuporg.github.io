@@ -2,19 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Features from '../components/Features.astro';
-import BuiltBy from '../components/BuiltBy.astro';
-import Roadmap from '../components/Roadmap.astro';
+import Databases from '../components/Databases.astro';
+import Tour from '../components/Tour.astro';
+import ThemePicker from '../components/ThemePicker.svelte';
+import Privacy from '../components/Privacy.astro';
+import Install from '../components/Install.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<BaseLayout title="DataPup - The database client that doesn't bite">
+<BaseLayout title="DataPup, the database client that doesn't bite">
   <Header />
   <main>
     <Hero />
-    <Features />
-    <BuiltBy />
-    <Roadmap />
+    <Databases />
+    <Tour />
+    <ThemePicker client:load />
+    <Privacy />
+    <Install />
   </main>
   <Footer />
 </BaseLayout>

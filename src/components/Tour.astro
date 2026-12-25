@@ -1,0 +1,70 @@
+---
+const features = [
+  { title: 'Write SQL faster', text: 'Autocomplete knows your tables and columns. Tabs keep each query separate.' },
+  { title: 'Browse without SQL', text: 'Filter, sort and page through any table, and edit rows in place.' },
+  { title: 'Find that query again', text: 'History keeps what you ran. Save the ones you reuse.' },
+  { title: 'Take the data with you', text: 'Export results as CSV, JSON or SQL.' },
+  { title: "Look, don't touch", text: 'Mark a connection read-only and DataPup refuses writes.' },
+  { title: 'Bring your own model', text: 'Use your key for OpenAI, Claude, Gemini or OpenRouter.' }
+];
+---
+
+<section class="band">
+  <div class="wrap">
+    <h2>Your tables, SQL and chat, side by side</h2>
+    <video controls playsinline preload="none" poster="/images/tour-poster.jpg" aria-label="A 72 second tour of DataPup with a SQLite file">
+      <source src="/videos/datapup-tour.mp4" type="video/mp4" />
+    </video>
+    <p>A 72 second tour with a SQLite file. The data is made up and Biscuit's answers are scripted.</p>
+    <dl>
+      {
+        features.map(({ title, text }) => (
+          <div>
+            <dt>{title}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--blue-pale);
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 48 / 35;
+    margin: 36px 0 14px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #b9c4e6,
+      0 22px 50px -18px rgb(40 60 130 / 0.45);
+  }
+
+  p {
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 28px 48px;
+    margin-top: 40px;
+  }
+
+  dt {
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  dd {
+    margin-top: 4px;
+    color: var(--ink-soft);
+  }
+</style>
