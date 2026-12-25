@@ -1,16 +1,18 @@
 ---
 title: Getting started with DataPup
-description: Run DataPup from source, connect to a database, and ask Biscuit your first question.
+description: Install DataPup, connect to a database, and ask Biscuit your first question.
 pubDate: "2024-01-20"
 updatedDate: "2026-12-25"
 author: sahith-vibudhi
 ---
 
-DataPup is a free, open source database client. This guide takes you from an empty folder to your first answer. If you have no database at hand, a SQLite file is the easiest way to try it.
+DataPup is a free, open source database client. This guide takes you from the download to your first answer. If you have no database at hand, a SQLite file is the easiest way to try it.
 
-## Run DataPup
+## Install DataPup
 
-There are no installers yet, so you run it from source. You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.12 or newer.
+Download the installer for your system from the [latest release](https://github.com/DataPupOrg/DataPup/releases/latest). The release notes explain the warning your system shows the first time.
+
+To run DataPup from source instead, you need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
 git clone https://github.com/DataPupOrg/DataPup.git
