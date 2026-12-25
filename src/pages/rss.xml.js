@@ -9,7 +9,7 @@ export async function GET(context) {
 
   return rss({
     title: 'DataPup Blog',
-    description: 'Updates, tutorials, and insights from the DataPup team',
+    description: 'Guides and news from the DataPup team',
     site: context.site,
     items: sortedPosts.map(post => ({
       title: post.data.title,

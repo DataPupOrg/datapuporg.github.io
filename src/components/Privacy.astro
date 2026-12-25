@@ -1,0 +1,65 @@
+<section id="privacy" class="band">
+  <div class="wrap">
+    <h2>Know what stays home and what goes out</h2>
+    <div class="columns">
+      <div class="home">
+        <h3>Stays on your computer</h3>
+        <ul>
+          <li>Saved passwords and API keys, encrypted with your system's keychain where there is one</li>
+          <li>Your connections, saved queries and history</li>
+          <li>Everything, if you never add an AI key</li>
+        </ul>
+      </div>
+      <div class="out">
+        <h3>Goes to the AI provider you pick</h3>
+        <ul>
+          <li>Your questions, and any error you ask Biscuit to fix</li>
+          <li>Names of tables and columns Biscuit looks up</li>
+          <li>Rows, only if you turn on row sharing. It is off by default</li>
+        </ul>
+      </div>
+    </div>
+    <p>DataPup has no account to create and no usage tracking.</p>
+  </div>
+</section>
+
+<style>
+  h2 {
+    max-width: 15em;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 24px;
+    margin: 36px 0 24px;
+  }
+
+  .columns > div {
+    padding: clamp(22px, 3vw, 38px);
+    border-radius: 20px;
+  }
+
+  .home {
+    background: var(--blue-pale);
+  }
+
+  .out {
+    background: var(--gold);
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  ul {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+    padding-left: 20px;
+  }
+
+  p {
+    color: var(--ink-soft);
+  }
+</style>

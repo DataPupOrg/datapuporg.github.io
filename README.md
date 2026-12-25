@@ -1,95 +1,43 @@
-# DataPup Website
+# DataPup website
 
-The official website and blog for DataPup - a modern, cross-platform database client.
+The home page and blog for [DataPup](https://github.com/DataPupOrg/DataPup), live at [datapuporg.github.io](https://datapuporg.github.io). Built with [Astro](https://astro.build) and [Svelte](https://svelte.dev).
 
-## 🚀 Quick Start
+## Run it
+
+You need Node.js 20 or newer.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
 ```
 
-## 📁 Project Structure
+`npm run build` writes the site to `dist/`.
 
-```
-datapup.dev/
-├── src/
-│   ├── components/     # Reusable components
-│   ├── content/        # Blog posts (Markdown)
-│   ├── layouts/        # Page layouts
-│   ├── pages/          # Route pages
-│   └── styles/         # Global styles
-├── public/             # Static assets
-└── .github/            # GitHub Actions workflows
-```
+## Find your way around
 
-## 🛠️ Tech Stack
+| Path | What it holds |
+| --- | --- |
+| `src/components/` | Sections of the home page. The interactive ones are Svelte. |
+| `src/content/blog/` | Blog posts |
+| `src/data/` | Links, authors and the scripted demo |
+| `src/styles/global.css` | Colors, fonts and base styles |
+| `public/` | Images and video |
 
-- **Framework**: [Astro](https://astro.build)
-- **Styling**: CSS with CSS Custom Properties
-- **Deployment**: GitHub Pages
-- **Content**: Markdown with frontmatter
+## Write a post
 
-## 📝 Adding Blog Posts
-
-1. Create a new `.md` file in `src/content/blog/`
-2. Add frontmatter:
+Add a Markdown file to `src/content/blog/`. Its file name becomes the address.
 
 ```markdown
 ---
-slug: my-post-slug
-title: My Post Title
-description: A brief description
-pubDate: 2024-01-01
-tags: [tag1, tag2]
+title: My post
+description: One sentence about it.
+pubDate: "2026-12-25"
+author: datapup-team
 ---
-
-Your content here...
 ```
 
-## 🚀 Deployment
+Authors are listed in `src/data/authors.json`.
 
-The site automatically deploys to GitHub Pages when you push to the `main` branch.
+## Deploy
 
-### Manual Deployment
-
-```bash
-npm run build
-# The built site is in the `dist/` directory
-```
-
-### Custom Domain
-
-1. Add a `CNAME` file to the `public/` directory with your domain
-2. Configure your DNS to point to GitHub Pages
-
-## 🎨 Customization
-
-### Colors
-
-Edit CSS variables in `src/layouts/BaseLayout.astro`:
-
-```css
-:root {
-  --color-primary: #3b82f6;
-  --color-bg: #ffffff;
-  /* ... */
-}
-```
-
-### Components
-
-All components are in `src/components/` and can be modified as needed.
-
-## 📄 License
-
-MIT License - see LICENSE file for details.
+Every push to `main` builds the site and publishes it to GitHub Pages.

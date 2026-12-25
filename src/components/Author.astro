@@ -66,43 +66,37 @@ if (!author) {
   .author-info {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 14px;
   }
 
   .author-avatar {
     border-radius: 50%;
-    border: 2px solid var(--color-border);
-    background-color: var(--color-bg-secondary);
-  }
-
-  .author-details {
-    flex: 1;
   }
 
   .author-name {
     font-weight: 600;
-    color: var(--color-text);
   }
 
   .author-bio {
-    margin-top: 0.25rem;
-    font-size: 0.875rem;
-    color: var(--color-text-secondary);
-    line-height: 1.4;
+    color: var(--ink-soft);
+    font-size: 16px;
   }
 
   .author-social {
     display: flex;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
+    gap: 4px;
+    margin-left: -14px;
   }
 
   .social-link {
-    color: var(--color-text-secondary);
-    transition: color var(--transition-base);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--ink-soft);
   }
 
   .social-link:hover {
-    color: var(--color-primary);
+    color: var(--blue);
   }
 </style>

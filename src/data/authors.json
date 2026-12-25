@@ -1,14 +1,14 @@
 {
   "datapup-team": {
     "name": "DataPup Team",
-    "avatar": "/images/authors/datapup-team.png",
+    "avatar": "/images/authors/datapup-team.svg",
     "bio": "The core team behind DataPup, building the database client that doesn't bite",
     "twitter": "datapup",
     "github": "DataPupOrg"
   },
   "sahith-vibudhi": {
     "name": "Sahith Vibudhi",
-    "avatar": "/images/authors/sahith-vibudhi.jpg",
+    "avatar": "/images/authors/datapup-team.svg",
     "bio": "Community Manager & Founding Engineer. Previously at Tesla and Amazon",
     "company": "Previously Tesla & Amazon",
     "twitter": "sahithvibudhi",
@@ -16,7 +16,7 @@
   },
   "krishna-chaitanya": {
     "name": "Krishna Chaitanya Balusu",
-    "avatar": "/images/authors/krishna-chaitanya.jpg",
+    "avatar": "/images/authors/datapup-team.svg",
     "bio": "Community Manager & Software Engineer at Meta. Previously at Microsoft",
     "company": "Meta, Previously Microsoft",
     "twitter": "krishnachaitanya",

@@ -10,63 +10,40 @@ export interface Props {
   pubDate: Date;
   updatedDate?: Date;
   heroImage?: string;
-  tags?: string[];
   author?: string;
 }
 
-const { title, description, pubDate, updatedDate, heroImage, tags, author = 'datapup-team' } = Astro.props;
-const formattedPubDate = pubDate.toLocaleDateString('en-US', { 
-  year: 'numeric', 
-  month: 'long', 
-  day: 'numeric' 
+const { title, description, pubDate, updatedDate, heroImage, author = 'datapup-team' } = Astro.props;
+const formattedPubDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC'
 });
-const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', { 
-  year: 'numeric', 
-  month: 'long', 
-  day: 'numeric' 
+const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC'
 });
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={`${title} | DataPup`} description={description} image={heroImage}>
   <Header />
-  <main>
-    <article class="blog-post">
-      <div class="container">
-        <div class="blog-header">
-          <a href="/blog" class="back-link">← Back to Blog</a>
-          
-          <h1 class="blog-title">{title}</h1>
-          
-          <div class="blog-meta">
-            <Author authorId={author} showBio={true} showSocial={true} />
-            <div class="blog-date">
-              <time datetime={pubDate.toISOString()}>
-                {formattedPubDate}
-              </time>
-              {updatedDate && (
-                <span class="updated">
-                  (Updated: <time datetime={updatedDate.toISOString()}>{formattedUpdatedDate}</time>)
-                </span>
-              )}
-            </div>
-          </div>
-          
-          {tags && tags.length > 0 && (
-            <div class="blog-tags">
-              {tags.map(tag => (
-                <span class="badge">{tag}</span>
-              ))}
-            </div>
-          )}
-        </div>
-        
-        {heroImage && (
-          <img src={heroImage} alt={title} class="hero-image" />
-        )}
-        
-        <div class="blog-content">
-          <slot />
-        </div>
+  <main class="band">
+    <article>
+      <a href="/blog" class="back">All posts</a>
+      <h1>{title}</h1>
+      <div class="meta">
+        <Author authorId={author} showBio={true} showSocial={true} />
+        <p>
+          <time datetime={pubDate.toISOString()}>{formattedPubDate}</time>
+          {updatedDate && <time datetime={updatedDate.toISOString()}>(updated {formattedUpdatedDate})</time>}
+        </p>
+      </div>
+      {heroImage && <img src={heroImage} alt="" />}
+      <div class="content">
+        <slot />
       </div>
     </article>
   </main>
@@ -74,144 +51,92 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
 </BaseLayout>
 
 <style>
-  .blog-post {
-    padding: 6rem 0 4rem;
-    min-height: 80vh;
+  article {
+    max-width: 42rem;
+    margin: 0 auto;
   }
-  
-  .blog-header {
-    margin-bottom: 3rem;
-  }
-  
-  .back-link {
+
+  .back {
     display: inline-flex;
     align-items: center;
-    margin-bottom: 2rem;
-    color: var(--color-text-secondary);
-    font-weight: 500;
+    min-height: 44px;
+    color: var(--blue);
+    font-weight: 600;
   }
-  
-  .back-link:hover {
-    color: var(--color-primary);
+
+  h1 {
+    margin: 12px 0 28px;
+    font-size: clamp(38px, 5vw, 56px);
   }
-  
-  .blog-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    line-height: 1.2;
-  }
-  
-  @media (min-width: 768px) {
-    .blog-title {
-      font-size: 3rem;
-    }
-  }
-  
-  .blog-meta {
+
+  .meta {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-  
-  .blog-date {
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
-  }
-  
-  .updated {
-    margin-left: 0.5rem;
-  }
-  
-  .blog-tags {
-    display: flex;
-    gap: 0.5rem;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 16px;
   }
-  
-  .hero-image {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    border-radius: 0.75rem;
-    margin-bottom: 3rem;
-    box-shadow: var(--shadow-lg);
+
+  .content :global(> * + *) {
+    margin-top: 20px;
   }
-  
-  .blog-content {
-    max-width: 65ch;
-    margin: 0 auto;
-    font-size: 1.125rem;
-    line-height: 1.75;
+
+  .content :global(h2) {
+    margin-top: 48px;
+    font-size: 32px;
   }
-  
-  .blog-content :global(h2) {
-    margin-top: 3rem;
-    margin-bottom: 1rem;
-    font-size: 2rem;
-    font-weight: 600;
+
+  .content :global(h3) {
+    margin-top: 32px;
+    font-size: 23px;
   }
-  
-  .blog-content :global(h3) {
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.5rem;
-    font-weight: 600;
+
+  .content :global(:is(ul, ol)) {
+    padding-left: 24px;
   }
-  
-  .blog-content :global(p) {
-    margin-bottom: 1.5rem;
+
+  .content :global(li + li) {
+    margin-top: 8px;
   }
-  
-  .blog-content :global(ul),
-  .blog-content :global(ol) {
-    margin-bottom: 1.5rem;
-    padding-left: 2rem;
+
+  .content :global(a) {
+    color: var(--blue);
   }
-  
-  .blog-content :global(li) {
-    margin-bottom: 0.5rem;
-  }
-  
-  .blog-content :global(blockquote) {
-    border-left: 4px solid var(--color-primary);
-    padding-left: 1rem;
-    margin: 2rem 0;
-    font-style: italic;
-    color: var(--color-text-secondary);
-  }
-  
-  .blog-content :global(pre) {
-    margin: 2rem 0;
-    padding: 1.5rem !important;
-    border-radius: 0.75rem;
-    background-color: var(--color-bg-secondary) !important;
-    border: 1px solid var(--color-border);
+
+  .content :global(pre) {
+    padding: 18px 20px;
+    border-radius: 12px;
     overflow-x: auto;
+    font-size: 15px;
+    line-height: 1.7;
   }
-  
-  .blog-content :global(code:not(pre code)) {
-    background-color: var(--color-bg-secondary);
-    padding: 0.2rem 0.4rem;
-    border-radius: 0.25rem;
-    font-size: 0.9em;
+
+  .content :global(:not(pre) > code) {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--blue-pale);
+    font-size: 0.88em;
   }
-  
-  .blog-content :global(img) {
-    border-radius: 0.5rem;
-    margin: 2rem 0;
+
+  .content :global(table) {
+    width: 100%;
+    border-collapse: collapse;
   }
-  
-  .blog-content :global(a) {
-    text-decoration: underline;
+
+  .content :global(:is(th, td)) {
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
   }
-  
-  .blog-content :global(hr) {
-    border: none;
-    border-top: 1px solid var(--color-border);
-    margin: 3rem 0;
+
+  .content :global(blockquote) {
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--blue-pale);
   }
 </style>

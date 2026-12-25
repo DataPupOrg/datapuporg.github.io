@@ -1,0 +1,48 @@
+---
+import InstallCommands from './InstallCommands.svelte';
+import { GITHUB } from '../data/links';
+---
+
+<section id="install" class="band">
+  <div class="wrap">
+    <div class="text">
+      <h2>Bring the pup home</h2>
+      <p>There are no installers yet, so you run DataPup from source. You need Git and Node.js 22.12 or newer.</p>
+      <p><a href={`${GITHUB}#readme`}>Read the setup guide</a></p>
+    </div>
+    <div class="commands"><InstallCommands client:load /></div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 36px 72px;
+  }
+
+  .text {
+    flex: 1 1 min(100%, 380px);
+  }
+
+  .commands {
+    flex: 1 1 min(100%, 520px);
+    min-width: 0;
+  }
+
+  p {
+    margin-top: 18px;
+    color: #d5dbec;
+  }
+
+  a {
+    color: var(--lime);
+    font-weight: 600;
+  }
+</style>
