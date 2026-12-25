@@ -1,134 +1,74 @@
 ---
-title: Getting Started with DataPup - Your First Connection
-description: Learn how to set up DataPup and connect to your first database in under 5 minutes.
+title: Getting started with DataPup
+description: Run DataPup from source, connect to a database, and ask Biscuit your first question.
 pubDate: "2024-01-20"
+updatedDate: "2026-12-25"
 author: sahith-vibudhi
-tags: [tutorial, getting-started]
 ---
 
-Welcome to DataPup! This guide will walk you through installing DataPup and connecting to your first database. Let's get started!
+DataPup is a free, open source database client. This guide takes you from an empty folder to your first answer. If you have no database at hand, a SQLite file is the easiest way to try it.
 
-## Installation
+## Run DataPup
 
-### Download DataPup
+There are no installers yet, so you run it from source. You need [Git](https://git-scm.com) and [Node.js](https://nodejs.org) 22.12 or newer.
 
-DataPup is available for Windows, macOS, and Linux. Download the appropriate version for your platform:
-
-1. Visit the [releases page](https://github.com/DataPupOrg/DataPup/releases)
-2. Download the installer for your operating system
-3. Run the installer and follow the prompts
-
-### System Requirements
-
-- **Windows**: Windows 10 or later
-- **macOS**: macOS 10.15 (Catalina) or later
-- **Linux**: Ubuntu 18.04+, Fedora 32+, or similar
-
-## Your First Connection
-
-### Step 1: Launch DataPup
-
-After installation, launch DataPup. You'll be greeted with the connection manager.
-
-### Step 2: Add a New Connection
-
-Click the "New Connection" button and select your database type:
-
-- ClickHouse (currently supported)
-- More databases coming soon!
-
-### Step 3: Enter Connection Details
-
-For this example, let's connect to a ClickHouse database:
-
-```
-Host: localhost
-Port: 8123
-Database: default
-Username: default
-Password: ********
+```bash
+git clone https://github.com/DataPupOrg/DataPup.git
+cd DataPup
+npm install
+npm run dev
 ```
 
-**Pro tip**: Enable "Save password" to avoid entering it each time.
+The app opens in its own window.
 
-### Step 4: Test Connection
+## Connect to a database
 
-Click "Test Connection" to verify your settings. If successful, you'll see a green checkmark.
+Click **New connection** and choose a database type.
 
-### Step 5: Connect
+- **PostgreSQL, MySQL, MariaDB and ClickHouse** ask for a host, port, database, username and password.
+- **SQLite and DuckDB** ask for a file. Click **Browse** to pick it.
 
-Click "Connect" to establish the connection. You're now ready to explore your database!
+Two options are worth knowing:
 
-## Exploring Your Database
+- **Read-only connection** makes DataPup refuse writes. Turn it on for any database you would hate to change by accident.
+- **Save this connection for future use** puts it on the start screen. The password is encrypted with your system's keychain where there is one.
 
-### Schema Browser
+Click **Test Connection** to check the details, then **Connect**.
 
-The left sidebar shows your database structure:
-- Databases
-- Schemas
-- Tables
-- Views
-- Functions
+## Look around
 
-Click any item to view its details.
+Your tables are in the sidebar. Open one to filter, sort and page through its rows, or edit a cell and apply the change.
 
-### Query Editor
+To write SQL, type in a query tab and press `Cmd/Ctrl + Enter`. Autocomplete suggests your own tables and columns.
 
-To write a query:
-
-1. Click "New Query" or press `Cmd/Ctrl + N`
-2. Write your SQL query
-3. Press `Cmd/Ctrl + Enter` to execute
-
-Example query:
 ```sql
-SELECT 
-    u.name,
-    u.email,
-    COUNT(o.id) as order_count
-FROM users u
-LEFT JOIN orders o ON u.id = o.user_id
-GROUP BY u.id, u.name, u.email
-ORDER BY order_count DESC
-LIMIT 10;
+SELECT status, COUNT(*) AS orders
+FROM orders
+GROUP BY status
+ORDER BY orders DESC;
 ```
 
-### Viewing Results
+DataPup stops at 100 rows by default and tells you when it does. You can remove the limit from that message. Results export as CSV, JSON or SQL.
 
-Query results appear in the bottom panel. You can:
-- Sort by clicking column headers
-- Filter results using the search box
-- Export to CSV, JSON, or clipboard
-- View results as a chart
+The sidebar also keeps your query history and saved queries.
 
-## Keyboard Shortcuts
+## Ask Biscuit
 
-Master these shortcuts for maximum productivity:
+Biscuit is the assistant in the chat panel. It works with your own key for OpenAI, Claude, Gemini or OpenRouter. Choose a provider, paste the key, and ask something like "Which customers ordered twice last month?"
 
-- `Cmd/Ctrl + N`: New query
-- `Cmd/Ctrl + Enter`: Execute query
-- `Cmd/Ctrl + S`: Save query
-- `Cmd/Ctrl + D`: Duplicate line
-- `Cmd/Ctrl + /`: Comment/uncomment line
+Biscuit looks up the tables it needs and writes the SQL. Nothing runs until you press **Run**. If a query fails, Biscuit shows the database's error and can suggest a fix.
 
-## Tips for Success
+The provider sees your questions and the names of tables and columns. It sees rows only if you turn on the switch under the message box, which is off by default.
 
-1. **Use Query History**: Access previous queries with `Cmd/Ctrl + H`
-2. **Save Frequent Queries**: Create a library of commonly used queries
-3. **Leverage Auto-complete**: Start typing table or column names
-4. **Format Your SQL**: Right-click and select "Format SQL" for clean code
+## Shortcuts
 
-## Next Steps
+| Keys | Action |
+| --- | --- |
+| `Cmd/Ctrl + Enter` | Run the query |
+| `Cmd/Ctrl + S` | Save the query |
+| `Cmd/Ctrl + N` | Open a new query tab |
+| `Cmd/Ctrl + J` | Show or hide the chat |
 
-Now that you're connected, explore these features:
-- [Managing Multiple Connections](/blog/managing-connections)
-- [Advanced Query Features](/blog/advanced-queries)
-- [Exporting and Importing Data](/blog/data-import-export)
+## Get help
 
-## Need Help?
-
-- Check our [documentation](https://docs.datapup.dev)
-- Join our [Discord community](https://discord.gg/datapup)
-- Report issues on [GitHub](https://github.com/DataPupOrg/DataPup/issues)
-
-Happy querying! 🐕
+Ask on [Discord](https://discord.gg/39Jg7sW2), or [open an issue](https://github.com/DataPupOrg/DataPup/issues) if something is broken.
