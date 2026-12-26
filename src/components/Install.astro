@@ -7,8 +7,9 @@ import { GITHUB } from '../data/links';
   <div class="wrap">
     <div class="text">
       <h2>Bring the pup home</h2>
-      <p>There are no installers yet, so you run DataPup from source. You need Git and Node.js 22.12 or newer.</p>
-      <p><a href={`${GITHUB}#readme`}>Read the setup guide</a></p>
+      <p>Installers for macOS, Windows and Linux are on the download page, with notes on opening DataPup the first time.</p>
+      <p><a href={`${GITHUB}/releases/latest`} class="download">Download DataPup</a></p>
+      <p>Prefer to run it from source? You need Git and Node.js 22.12 or newer.</p>
     </div>
     <div class="commands"><InstallCommands client:load /></div>
   </div>
@@ -41,8 +42,20 @@ import { GITHUB } from '../data/links';
     color: #d5dbec;
   }
 
-  a {
-    color: var(--lime);
-    font-weight: 600;
+  .download {
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0 26px;
+    border-radius: 14px;
+    background: var(--lime);
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .download:focus-visible {
+    outline-color: #fff;
   }
 </style>
