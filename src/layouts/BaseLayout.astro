@@ -30,6 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {Astro.url.pathname === '/' && <meta name="google-site-verification" content="xBjgQVT3zP_XN8ohzoHCl_AoY96sqtmSCg7wO5Mf5WM" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
