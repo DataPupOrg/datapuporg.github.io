@@ -14,6 +14,17 @@ export interface Props {
 }
 
 const { title, description, pubDate, updatedDate, heroImage, author = 'datapup-team' } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site),
+  image: new URL(heroImage ?? '/og-image.png', Astro.site),
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  publisher: { '@type': 'Organization', name: 'DataPup', url: Astro.site }
+};
 const formattedPubDate = pubDate.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
@@ -28,7 +39,7 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
 });
 ---
 
-<BaseLayout title={`${title} | DataPup`} description={description} image={heroImage}>
+<BaseLayout title={`${title} | DataPup`} description={description} image={heroImage} schema={schema}>
   <Header />
   <main class="band">
     <article>

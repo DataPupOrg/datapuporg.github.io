@@ -1,7 +1,7 @@
 ---
 title: Getting started with DataPup
 description: Install DataPup, connect to a database, and ask Biscuit your first question.
-pubDate: "2024-01-20"
+pubDate: "2025-07-05"
 updatedDate: "2026-12-25"
 author: sahith-vibudhi
 ---

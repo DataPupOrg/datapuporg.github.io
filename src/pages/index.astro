@@ -8,9 +8,26 @@ import ThemePicker from '../components/ThemePicker.svelte';
 import Privacy from '../components/Privacy.astro';
 import Install from '../components/Install.astro';
 import Footer from '../components/Footer.astro';
+import { GITHUB } from '../data/links';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'DataPup',
+  description: 'A free, open source database client with an assistant that writes the SQL.',
+  url: Astro.site,
+  image: new URL('/og-image.png', Astro.site),
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS, Windows, Linux',
+  downloadUrl: `${GITHUB}/releases/latest`,
+  license: 'https://opensource.org/license/mit',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  sameAs: GITHUB
+};
 ---
 
-<BaseLayout title="DataPup, the database client that doesn't bite">
+<BaseLayout title="DataPup: AI database client for Postgres, MySQL and ClickHouse" schema={schema}>
   <Header />
   <main>
     <Hero />

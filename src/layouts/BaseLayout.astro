@@ -5,14 +5,17 @@ export interface Props {
   title: string;
   description?: string;
   image?: string;
+  schema?: object;
 }
 
 const {
   title,
-  description = 'A free, open source database client. Ask a question in plain words, and Biscuit writes the SQL for you to run.',
-  image = '/og-image.png'
+  description = 'A free, open source database client. Ask in plain words and Biscuit writes the SQL, for PostgreSQL, MySQL, MariaDB, ClickHouse, SQLite and DuckDB.',
+  image = '/og-image.png',
+  schema
 } = Astro.props;
 const imageUrl = new URL(image, Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -26,13 +29,16 @@ const imageUrl = new URL(image, Astro.site);
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://datapuporg.github.io/sitemap.xml
