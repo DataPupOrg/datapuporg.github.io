@@ -5,7 +5,7 @@
 - Databases: PostgreSQL, MySQL, MariaDB and ClickHouse servers, and SQLite and DuckDB files.
 - Install: download the installer from the [latest release](https://github.com/DataPupOrg/DataPup/releases/latest). The installers are not signed yet, so the system shows a warning the first time.
 - The assistant is optional and uses your own API key for OpenAI, Claude, Gemini or OpenRouter. The provider receives your questions and the names and types of tables and columns. It receives rows only if you turn on row sharing, which is off by default.
-- Read-only connections refuse writes. There is no account and no usage tracking.
+- Read-only connections refuse writes. The app has no account and no usage tracking.
 
 ## Docs
 
