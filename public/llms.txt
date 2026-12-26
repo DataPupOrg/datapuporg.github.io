@@ -1,0 +1,19 @@
+# DataPup
+
+> DataPup is a free, open source desktop database client for macOS, Windows and Linux. Biscuit, its built-in assistant, looks up your tables and writes the SQL, and you decide when to run it. MIT licensed.
+
+- Databases: PostgreSQL, MySQL, MariaDB and ClickHouse servers, and SQLite and DuckDB files.
+- Install: download the installer from the [latest release](https://github.com/DataPupOrg/DataPup/releases/latest). The installers are not signed yet, so the system shows a warning the first time.
+- The assistant is optional and uses your own API key for OpenAI, Claude, Gemini or OpenRouter. The provider receives your questions and the names and types of tables and columns. It receives rows only if you turn on row sharing, which is off by default.
+- Read-only connections refuse writes. There is no account and no usage tracking.
+
+## Docs
+
+- [Getting started](https://datapuporg.github.io/blog/getting-started-guide/): install, connect to a database and ask a first question
+- [README](https://raw.githubusercontent.com/DataPupOrg/DataPup/main/README.md): features, databases, privacy and running from source
+- [Security](https://github.com/DataPupOrg/DataPup/blob/main/docs/SECURITY.md): how data and keys are handled
+
+## Project
+
+- [Source code](https://github.com/DataPupOrg/DataPup)
+- [Issues](https://github.com/DataPupOrg/DataPup/issues)
