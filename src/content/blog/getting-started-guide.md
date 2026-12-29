@@ -50,7 +50,7 @@ GROUP BY status
 ORDER BY orders DESC;
 ```
 
-DataPup stops at 100 rows by default and tells you when it does. You can remove the limit from that message. Results export as CSV, JSON or SQL.
+DataPup stops at 100 rows by default and tells you when it does. You can remove the limit from that message. Results export as CSV or JSON.
 
 The sidebar also keeps your query history and saved queries.
 
