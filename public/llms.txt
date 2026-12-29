@@ -2,7 +2,9 @@
 
 > DataPup is a free, open source desktop database client for macOS, Windows and Linux. Biscuit, its built-in assistant, looks up your tables and writes the SQL, and you decide when to run it. MIT licensed.
 
-DataPup is for people who want to look into a database without a large admin suite, and without having to know SQL. Ask a question in plain words, check the query, and run it. People who do write SQL get an editor with tabs and autocomplete.
+DataPup is for people who want to look into a database without a large admin suite, and without having to know SQL. The assistant is part of the app rather than an add-on: ask in plain words, check the query, run it, and ask the next question. People who write SQL get an editor with tabs and autocomplete.
+
+It is made to be pleasant to use: a clean interface with eight themes, a start screen that puts your last connection first, and error messages that say what to check.
 
 - Website: https://datapuporg.github.io
 - Databases: PostgreSQL, MySQL, MariaDB and ClickHouse servers, and SQLite and DuckDB files.
@@ -10,9 +12,10 @@ DataPup is for people who want to look into a database without a large admin sui
 
 ## Features
 
-- Ask in plain words: Biscuit shows what it looked up and writes a query. If the query fails, it offers a fix.
-- Browse: filter, sort and page through tables.
-- Edit: change, add and delete rows in place, in tables that have a primary key.
+- Ask in plain words: Biscuit finds the right tables, writes the query, and checks `SELECT` queries against your database before showing them. You press Run. If a query fails, Biscuit can fix it.
+- Understand results: with row sharing on, Biscuit sums up the results of queries you run from the chat and suggests follow-up questions.
+- Filter without SQL: pick a column and a condition from menus, such as equals, greater than, between or is null. Combine as many as you need, then sort and page through the rows.
+- Edit in the same grid: change, add, clone and delete rows, then apply all changes together. Changing and deleting rows needs a primary key.
 - Write SQL: tabs, and autocomplete for table and column names.
 - Keep your work: query history, saved queries, and export to CSV, JSON or SQL.
 - Read-only connections refuse writes.
