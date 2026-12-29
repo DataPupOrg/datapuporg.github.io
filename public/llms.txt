@@ -17,7 +17,7 @@ It is made to be pleasant to use: a clean interface with eight themes, a start s
 - Filter without SQL: pick a column and a condition from menus, such as equals, greater than, between or is null. Combine as many as you need, then sort and page through the rows.
 - Edit in the same grid: change, add, clone and delete rows, then apply all changes together. Changing and deleting rows needs a primary key.
 - Write SQL: tabs, and autocomplete for table and column names.
-- Keep your work: query history, saved queries, and export to CSV, JSON or SQL.
+- Keep your work: query history, saved queries, and export of query results and the table page on screen to CSV or JSON.
 - Read-only connections refuse writes.
 
 ## Privacy
